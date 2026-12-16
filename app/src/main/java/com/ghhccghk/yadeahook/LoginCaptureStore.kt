@@ -118,6 +118,7 @@ object LoginCaptureStore {
         if (value.isNullOrBlank() || value == usrToken) return
         usrToken = value
         broadcast()
+        TokenSync.onToken(value)
     }
 
     fun setBusinessJson(value: String?) {
